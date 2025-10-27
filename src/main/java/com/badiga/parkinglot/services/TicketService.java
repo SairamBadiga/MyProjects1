@@ -6,6 +6,8 @@ import com.badiga.parkinglot.models.*;
 import com.badiga.parkinglot.repositories.ParkingSpotRepository;
 import com.badiga.parkinglot.repositories.UserRepository;
 import com.badiga.parkinglot.repositories.VehicleRepository;
+import jakarta.transaction.Transactional;
+import jakarta.websocket.RemoteEndpoint;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +23,8 @@ public class TicketService {
     @Autowired
     private VehicleRepository vehicleRepository;
 
-    public Ticket issueTicket(String vehicleNum, Gate gate) throws VehicleNotFoundException, ParkingSpotNotAvailable {
+    @Transactional
+    public synchronized Ticket issueTicket(String vehicleNum, Gate gate) throws VehicleNotFoundException, ParkingSpotNotAvailable {
 
         Vehicle vehicle = getVehicle(vehicleNum);
         if(vehicle == null) {
